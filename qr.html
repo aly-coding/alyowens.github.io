@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Code</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+      font-family: sans-serif;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    canvas {
+      display: block;
+      margin: 0 auto 20px;
+    }
+    p {
+      color: #555;
+      font-size: 14px;
+      word-break: break-all;
+      max-width: 280px;
+    }
+    a.download {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 24px;
+      background: #0088cc;
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    a.download:hover { background: #006fa8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <canvas id="qr"></canvas>
+    <p>https://t.me/+eZEhruYDBkRmMWEx</p>
+    <a class="download" id="dl" href="#" download="qrcode.png">Download PNG</a>
+  </div>
+  <script>
+    const url = "https://t.me/+eZEhruYDBkRmMWEx";
+    const canvas = document.getElementById("qr");
+    QRCode.toCanvas(canvas, url, { width: 280, margin: 2, color: { dark: "#000000", light: "#ffffff" } }, function(err) {
+      if (!err) {
+        document.getElementById("dl").href = canvas.toDataURL("image/png");
+      }
+    });
+  </script>
+</body>
+</html>

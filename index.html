@@ -468,10 +468,17 @@ function selectSession(type, duration) {
 
 async function loadAvailableDates() {
   S.calLoading = true; S.availableDates = new Set(); renderCalendarCells();
+  const errEl = document.getElementById('cal-error');
+  if (errEl) errEl.remove();
   try {
     const data = await fetchJSON(`${APPS_SCRIPT_URL}?action=month&year=${S.calYear}&month=${S.calMonth}&duration=${S.duration}`);
+    if (data.error) throw new Error(data.error);
     S.availableDates = new Set(data.dates || []);
-  } catch(e) { console.error(e); }
+  } catch(e) {
+    console.error(e);
+    const container = document.getElementById('cal-cells');
+    container.insertAdjacentHTML('afterend', `<p id="cal-error" style="color:#dc2626;font-size:.85rem;margin-top:.5rem">⚠ Could not load availability: ${e.message}. Make sure the Apps Script is deployed with "Anyone" access.</p>`);
+  }
   S.calLoading = false; renderCalendarCells();
 }
 
