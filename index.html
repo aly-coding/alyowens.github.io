@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book a Session — Aly Owens · Upskills Academy</title>
+  <meta name="description" content="Book a 1:1 session with Aly Owens, PM educator and founder of Upskills Academy. Discovery calls and coaching sessions available." />
+  <meta property="og:title" content="Book a Session with Aly Owens" />
+  <meta property="og:description" content="PM educator · Career coach · Founder of Upskills Academy. Book your free discovery call or 1:1 coaching session." />
+  <meta property="og:image" content="index/IMG_2796.PNG" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple: #7C3AED; --purple-dark: #5B21B6; --purple-light: #EDE9FE;
+      --orange: #F97316; --orange-dark: #EA580C; --orange-light: #FFF7ED;
+      --dark: #0F0A1E; --mid: #1E1347;
+      --text: #1F2937; --muted: #6B7280; --border: #E5E7EB;
+      --white: #fff; --radius: 16px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F9FAFB; color: var(--text); }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; color: var(--purple-dark); text-decoration: none; }
+    .nav-badge { background: linear-gradient(135deg, var(--purple), var(--orange)); color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; }
+    .nav-book { padding: 0.5rem 1.25rem; background: var(--purple); color: #fff; border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: background 0.2s; }
+    .nav-book:hover { background: var(--purple-dark); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 55%, #2D1B69 100%);
+      color: #fff; padding: 5rem 2rem 4rem; position: relative; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; top: -100px; right: -100px; width: 500px; height: 500px; background: radial-gradient(circle, rgba(249,115,22,.18) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+    .hero::after  { content: ''; position: absolute; bottom: -80px; left: -80px; width: 400px; height: 400px; background: radial-gradient(circle, rgba(124,58,237,.28) 0%, transparent 70%); border-radius: 50%; pointer-events: none; }
+    .hero-inner { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: auto 1fr; gap: 3rem; align-items: center; }
+    .hero-photo { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+    .avatar-ring { display: inline-flex; padding: 4px; background: linear-gradient(135deg, var(--purple), var(--orange)); border-radius: 50%; }
+    .avatar { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 4px solid var(--dark); display: block; }
+    .avatar-fallback { width: 160px; height: 160px; border-radius: 50%; background: linear-gradient(135deg, var(--purple), var(--orange)); display: none; align-items: center; justify-content: center; font-size: 3.5rem; font-weight: 900; color: #fff; border: 4px solid var(--dark); }
+    .hero-availability { display: inline-flex; align-items: center; gap: 6px; background: rgba(16,185,129,.15); border: 1px solid rgba(16,185,129,.4); color: #6EE7B7; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; }
+    .hero-availability::before { content: ''; width: 6px; height: 6px; background: #10B981; border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+
+    .hero-text h1 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 0.75rem; }
+    .hero-text h1 span { background: linear-gradient(90deg, #A78BFA 0%, var(--orange) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero-text .tagline { font-size: 1.05rem; color: #C4B5FD; margin-bottom: 1.25rem; line-height: 1.5; max-width: 520px; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+    .hero-tag { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); color: rgba(255,255,255,.85); font-size: 0.78rem; font-weight: 500; padding: 4px 12px; border-radius: 20px; }
+    .hero-cta { display: inline-flex; align-items: center; gap: 8px; padding: 0.875rem 2rem; background: linear-gradient(135deg, var(--purple), #A78BFA); color: #fff; border-radius: 12px; font-size: 1rem; font-weight: 700; text-decoration: none; transition: all 0.2s; box-shadow: 0 8px 30px rgba(124,58,237,.35); }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(124,58,237,.45); }
+    .hero-cta svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2.5; fill: none; transition: transform 0.2s; }
+    .hero-cta:hover svg { transform: translateY(3px); }
+
+    /* ── CREDIBILITY STRIP ── */
+    .cred-strip { background: var(--white); border-bottom: 1px solid var(--border); padding: 1.5rem 2rem; }
+    .cred-inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 2.5rem; flex-wrap: wrap; }
+    .cred-item { display: flex; align-items: center; gap: 10px; }
+    .cred-icon { font-size: 1.25rem; }
+    .cred-text strong { display: block; font-size: 0.85rem; font-weight: 700; color: var(--dark); }
+    .cred-text span   { font-size: 0.75rem; color: var(--muted); }
+    .cred-sep { width: 1px; height: 32px; background: var(--border); }
+
+    /* ── ABOUT ── */
+    .about { max-width: 1000px; margin: 0 auto; padding: 3.5rem 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about h2 { font-size: 1.6rem; font-weight: 900; color: var(--dark); letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .about p { font-size: 0.95rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem; }
+    .about p strong { color: var(--text); }
+    .session-cards-preview { display: flex; flex-direction: column; gap: 1rem; }
+    .scp-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .scp-card:hover { border-color: var(--purple); transform: translateX(4px); box-shadow: 0 4px 20px rgba(124,58,237,.1); }
+    .scp-card.orange:hover { border-color: var(--orange); box-shadow: 0 4px 20px rgba(249,115,22,.1); }
+    .scp-emoji { font-size: 1.75rem; flex-shrink: 0; }
+    .scp-info strong { display: block; font-size: 0.95rem; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+    .scp-info span { font-size: 0.8rem; color: var(--muted); }
+    .scp-arrow { margin-left: auto; color: var(--muted); font-size: 1.1rem; }
+
+    /* ── DIVIDER ── */
+    .section-divider { max-width: 1000px; margin: 0 auto; padding: 0 2rem; }
+    .section-divider hr { border: none; border-top: 1px solid var(--border); }
+
+    /* ── BOOKING WIDGET ── */
+    .booking-section { max-width: 1000px; margin: 0 auto; padding: 3.5rem 2rem 5rem; }
+    .booking-header { text-align: center; margin-bottom: 2.5rem; }
+    .booking-header .eyebrow { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--purple); margin-bottom: 0.5rem; }
+    .booking-header h2 { font-size: 1.75rem; font-weight: 900; color: var(--dark); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .booking-header p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Shared widget styles */
+    .step-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+    .step-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .step-block { margin-bottom: 2rem; }
+    .session-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .session-card { background: var(--white); border: 2px solid var(--border); border-radius: var(--radius); padding: 1.5rem; cursor: pointer; position: relative; overflow: hidden; transition: all 0.22s ease; user-select: none; }
+    .session-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+    .session-card.discovery::before { background: linear-gradient(90deg, var(--purple), #A78BFA); }
+    .session-card.coaching::before  { background: linear-gradient(90deg, var(--orange), #FBBF24); }
+    .session-card:hover { border-color: #D8B4FE; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,.12); }
+    .session-card.coaching:hover { border-color: #FCD34D; box-shadow: 0 8px 30px rgba(249,115,22,.12); }
+    .session-card.selected.discovery { border-color: var(--purple); background: var(--purple-light); }
+    .session-card.selected.coaching  { border-color: var(--orange); background: var(--orange-light); }
+    .session-card.selected { transform: none; box-shadow: none; }
+    .sc-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .sc-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 0.4rem; }
+    .sc-badge { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 20px; }
+    .session-card.discovery .sc-badge { background: var(--purple-light); color: var(--purple-dark); }
+    .session-card.coaching  .sc-badge { background: var(--orange-light); color: var(--orange-dark); }
+    .session-card.selected.discovery .sc-badge { background: #DDD6FE; }
+    .session-card.selected.coaching  .sc-badge { background: #FDE68A; }
+    .sc-price { font-size: 0.75rem; color: var(--muted); font-weight: 500; }
+    .session-card h3 { font-size: 1rem; font-weight: 800; color: var(--dark); margin-bottom: 0.3rem; }
+    .session-card p  { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .sc-check { position: absolute; top: 1rem; right: 1rem; width: 22px; height: 22px; border-radius: 50%; background: var(--purple); display: none; align-items: center; justify-content: center; }
+    .session-card.selected.coaching .sc-check { background: var(--orange); }
+    .session-card.selected .sc-check { display: flex; }
+    .sc-check svg { width: 12px; height: 12px; stroke: #fff; stroke-width: 2.5; fill: none; }
+    .datetime-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .cal-col { padding: 1.5rem; border-right: 1px solid var(--border); }
+    .slots-col { padding: 1.5rem; }
+    .cal-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .cal-nav-btn { width: 32px; height: 32px; border: 1.5px solid var(--border); background: none; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); transition: all 0.15s; }
+    .cal-nav-btn:hover:not(:disabled) { border-color: var(--purple); color: var(--purple); }
+    .cal-nav-btn:disabled { opacity: 0.35; cursor: default; }
+    .cal-nav-btn svg { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2.5; fill: none; }
+    .cal-month { font-size: 0.95rem; font-weight: 700; color: var(--dark); }
+    .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-bottom: 4px; }
+    .cal-day-name { text-align: center; font-size: 0.68rem; font-weight: 600; color: var(--muted); padding: 4px 0; text-transform: uppercase; letter-spacing: 0.04em; }
+    .cal-cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+    .cal-cell { height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 0.82rem; position: relative; transition: all 0.15s; }
+    .cal-cell.unavailable, .cal-cell.past { color: #D1D5DB; }
+    .cal-cell.available { font-weight: 700; color: var(--purple); cursor: pointer; }
+    .cal-cell.available::after { content: ''; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); width: 4px; height: 4px; border-radius: 50%; background: var(--purple); }
+    .cal-cell.available:hover { background: var(--purple-light); }
+    .cal-cell.selected-date { background: var(--purple) !important; color: #fff !important; }
+    .cal-cell.selected-date::after { display: none; }
+    .cal-loading { display: flex; align-items: center; justify-content: center; height: 160px; }
+    .cal-empty-msg { font-size: 0.82rem; color: var(--muted); text-align: center; padding: 2rem 1rem; }
+    .slots-header { margin-bottom: 1rem; }
+    .slots-header h4 { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .slots-header p  { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .slot-btn { padding: 0.55rem 0.5rem; border: 1.5px solid var(--border); border-radius: 10px; background: var(--white); cursor: pointer; font-family: inherit; font-size: 0.82rem; font-weight: 600; color: var(--text); transition: all 0.15s; text-align: center; }
+    .slot-btn:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-light); }
+    .slot-btn.selected-slot { background: var(--purple); border-color: var(--purple); color: #fff; }
+    .slots-empty { font-size: 0.82rem; color: var(--muted); padding: 2rem 0; text-align: center; }
+    .slots-prompt { font-size: 0.85rem; color: var(--muted); padding: 3rem 1rem; text-align: center; line-height: 1.6; }
+    .form-block { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.75rem; }
+    .form-summary { display: flex; align-items: center; gap: 12px; padding: 0.875rem 1rem; background: var(--purple-light); border: 1.5px solid #DDD6FE; border-radius: 10px; margin-bottom: 1.5rem; }
+    .form-summary-icon { font-size: 1.1rem; }
+    .form-summary-text strong { font-size: 0.9rem; font-weight: 700; color: var(--purple-dark); display: block; }
+    .form-summary-text span   { font-size: 0.8rem; color: var(--purple); }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    .form-group input, .form-group textarea { padding: 0.65rem 0.875rem; border: 1.5px solid var(--border); border-radius: 10px; font-family: inherit; font-size: 0.875rem; color: var(--text); background: #FAFAFA; transition: border-color 0.15s; outline: none; }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--purple); background: #fff; }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+    .form-error { font-size: 0.8rem; color: #DC2626; margin-top: 4px; display: none; }
+    .form-error.show { display: block; }
+    .submit-btn { width: 100%; padding: 0.875rem; border: none; border-radius: 12px; background: linear-gradient(135deg, var(--purple), #A78BFA); color: #fff; font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(124,58,237,.4); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+    .submit-btn .btn-spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+    .submit-btn.loading .btn-spinner { display: block; }
+    .submit-btn.loading .btn-text { display: none; }
+    .tz-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 0.75rem; }
+    .confirmation { display: none; flex-direction: column; align-items: center; justify-content: center; padding: 3rem 1.5rem; text-align: center; }
+    .confirmation.show { display: flex; }
+    .conf-circle { width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #10B981, #34D399); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; animation: popIn 0.4s ease; }
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .conf-circle svg { width: 36px; height: 36px; stroke: #fff; stroke-width: 2.5; fill: none; }
+    .confirmation h2 { font-size: 1.75rem; font-weight: 900; color: var(--dark); letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .conf-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 1.5rem 2rem; margin: 1.5rem auto; max-width: 420px; width: 100%; text-align: left; }
+    .conf-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 0.75rem; font-size: 0.875rem; }
+    .conf-row:last-child { margin-bottom: 0; }
+    .conf-row-icon { font-size: 1rem; flex-shrink: 0; width: 20px; text-align: center; margin-top: 1px; }
+    .conf-row strong { display: block; font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1px; }
+    .conf-row span { font-weight: 600; color: var(--dark); }
+    .conf-email-note { font-size: 0.82rem; color: var(--muted); margin-bottom: 2rem; max-width: 380px; }
+    .restart-btn { padding: 0.75rem 1.75rem; border: 2px solid var(--purple); border-radius: 10px; background: none; font-family: inherit; font-size: 0.875rem; font-weight: 700; color: var(--purple); cursor: pointer; transition: all 0.2s; }
+    .restart-btn:hover { background: var(--purple); color: #fff; }
+    .spinner { width: 24px; height: 24px; border: 2.5px solid var(--border); border-top-color: var(--purple); border-radius: 50%; animation: spin 0.7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+    .fade-in { animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark); color: rgba(255,255,255,.5); text-align: center; padding: 2rem; font-size: 0.82rem; }
+    footer a { color: rgba(255,255,255,.7); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; gap: 2rem; }
+      .hero-photo { order: -1; }
+      .avatar { width: 120px; height: 120px; }
+      .avatar-fallback { width: 120px; height: 120px; }
+      .hero-tags { justify-content: center; }
+      .cred-inner { gap: 1.5rem; }
+      .cred-sep { display: none; }
+      .about { grid-template-columns: 1fr; gap: 2rem; }
+      .session-grid, .datetime-wrap, .form-row { grid-template-columns: 1fr; }
+      .cal-col { border-right: none; border-bottom: 1px solid var(--border); }
+      .booking-section, .about { padding-left: 1rem; padding-right: 1rem; }
+      .hero { padding: 3rem 1.25rem 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    Upskills Academy
+    <span class="nav-badge">PM School</span>
+  </a>
+  <a class="nav-book" href="#book">Book a session</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-photo">
+      <div class="avatar-ring">
+        <img class="avatar" src="index/IMG_2796.PNG" alt="Aly Owens"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="avatar-fallback">A</div>
+      </div>
+      <div class="hero-availability">Open for bookings</div>
+    </div>
+    <div class="hero-text">
+      <h1>Hi, I'm <span>Aly Owens</span></h1>
+      <p class="tagline">PM educator, career coach, and founder of Upskills Academy — helping ambitious professionals break into product management and build careers they love.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">Product Strategy</span>
+        <span class="hero-tag">Career Transitions</span>
+        <span class="hero-tag">PM Interview Prep</span>
+        <span class="hero-tag">O-1 / EB Visa</span>
+        <span class="hero-tag">Founder Coaching</span>
+      </div>
+      <a class="hero-cta" href="#book">
+        Book a free discovery call
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CREDIBILITY STRIP -->
+<div class="cred-strip">
+  <div class="cred-inner">
+    <div class="cred-item">
+      <span class="cred-icon">🎓</span>
+      <div class="cred-text">
+        <strong>PM Educator</strong>
+        <span>Upskills Academy founder</span>
+      </div>
+    </div>
+    <div class="cred-sep"></div>
+    <div class="cred-item">
+      <span class="cred-icon">🚀</span>
+      <div class="cred-text">
+        <strong>Career Transitions</strong>
+        <span>Eng → PM & beyond</span>
+      </div>
+    </div>
+    <div class="cred-sep"></div>
+    <div class="cred-item">
+      <span class="cred-icon">🌍</span>
+      <div class="cred-text">
+        <strong>Visa Expertise</strong>
+        <span>O-1 &amp; EB-1 track</span>
+      </div>
+    </div>
+    <div class="cred-sep"></div>
+    <div class="cred-item">
+      <span class="cred-icon">💼</span>
+      <div class="cred-text">
+        <strong>1:1 Coaching</strong>
+        <span>Portfolio · interviews · offers</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about">
+  <div>
+    <h2>What we can work on together</h2>
+    <p>Whether you're pivoting from engineering, growing within product, or building something of your own — I've been there. I work with people at every stage of the PM journey.</p>
+    <p>At <strong>Upskills Academy</strong>, I combine hands-on product experience with structured coaching to help you move faster, with clarity. No fluff — just practical guidance that moves the needle.</p>
+    <p>Sessions are 1:1, over video, and fully personalized to where you are and where you want to go.</p>
+  </div>
+  <div class="session-cards-preview">
+    <a class="scp-card" href="#book" onclick="setTimeout(()=>selectSession('discovery',20),100)">
+      <span class="scp-emoji">🔭</span>
+      <div class="scp-info">
+        <strong>Discovery Call — Free · 20 min</strong>
+        <span>Clarity on your goals, zero pressure. Let's see if we're a fit.</span>
+      </div>
+      <span class="scp-arrow">→</span>
+    </a>
+    <a class="scp-card orange" href="#book" onclick="setTimeout(()=>selectSession('coaching',60),100)">
+      <span class="scp-emoji">🚀</span>
+      <div class="scp-info">
+        <strong>1:1 Coaching Session — Paid · 60 min</strong>
+        <span>Portfolio teardown, interview prep, strategy, offer negotiation.</span>
+      </div>
+      <span class="scp-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<div class="section-divider"><hr /></div>
+
+<!-- BOOKING WIDGET -->
+<section class="booking-section" id="book">
+  <div class="booking-header">
+    <div class="eyebrow">Schedule a session</div>
+    <h2>Pick a time that works for you</h2>
+    <p>All sessions are 1:1 via video call — Google Calendar invite sent on confirmation</p>
+  </div>
+
+  <!-- Widget content -->
+  <div id="booking-main">
+    <div class="step-block" id="step-session">
+      <div class="step-label">1 — Choose your session</div>
+      <div class="session-grid">
+        <div class="session-card discovery" id="card-discovery" onclick="selectSession('discovery', 20)">
+          <div class="sc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="sc-icon">🔭</div>
+          <div class="sc-meta"><span class="sc-badge">20 min</span><span class="sc-price">· Free</span></div>
+          <h3>Discovery Call</h3>
+          <p>Get clarity on your PM career goals and see if Upskills Academy is the right fit.</p>
+        </div>
+        <div class="session-card coaching" id="card-coaching" onclick="selectSession('coaching', 60)">
+          <div class="sc-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <div class="sc-icon">🚀</div>
+          <div class="sc-meta"><span class="sc-badge">60 min</span><span class="sc-price">· Paid</span></div>
+          <h3>1:1 Coaching Session</h3>
+          <p>Deep-dive on portfolio reviews, interview prep, roadmap strategy, or offer negotiation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-block hidden" id="step-datetime">
+      <div class="step-label">2 — Pick a date &amp; time</div>
+      <div class="datetime-wrap">
+        <div class="cal-col">
+          <div class="cal-nav">
+            <button class="cal-nav-btn" id="cal-prev" onclick="prevMonth()" aria-label="Previous month">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <span class="cal-month" id="cal-month-label"></span>
+            <button class="cal-nav-btn" id="cal-next" onclick="nextMonth()" aria-label="Next month">
+              <svg viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></svg>
+            </button>
+          </div>
+          <div class="cal-days">
+            <span class="cal-day-name">Su</span><span class="cal-day-name">Mo</span>
+            <span class="cal-day-name">Tu</span><span class="cal-day-name">We</span>
+            <span class="cal-day-name">Th</span><span class="cal-day-name">Fr</span>
+            <span class="cal-day-name">Sa</span>
+          </div>
+          <div id="cal-cells" class="cal-cells"></div>
+        </div>
+        <div class="slots-col">
+          <div class="slots-header">
+            <h4 id="slots-date-label">Select a date</h4>
+            <p>Times in Pacific Time (PT)</p>
+          </div>
+          <div id="slots-content"><div class="slots-prompt">← Pick an available date<br/>to see open time slots</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-block hidden" id="step-form">
+      <div class="step-label">3 — Your details</div>
+      <div class="form-block">
+        <div class="form-summary">
+          <span class="form-summary-icon">📅</span>
+          <div class="form-summary-text">
+            <strong id="summary-session"></strong>
+            <span id="summary-datetime"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="field-name">Full name *</label>
+            <input type="text" id="field-name" placeholder="Jane Smith" autocomplete="name" />
+            <span class="form-error" id="err-name">Please enter your name.</span>
+          </div>
+          <div class="form-group">
+            <label for="field-email">Email address *</label>
+            <input type="email" id="field-email" placeholder="jane@example.com" autocomplete="email" />
+            <span class="form-error" id="err-email">Please enter a valid email.</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="field-notes">What would you like to cover? <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+          <textarea id="field-notes" placeholder="e.g. I'm transitioning from engineering to PM and need help with my portfolio…" maxlength="500"></textarea>
+        </div>
+        <span class="form-error" id="err-submit" style="margin-bottom:.75rem"></span>
+        <button class="submit-btn" id="submit-btn" onclick="submitBooking()">
+          <div class="btn-spinner"></div>
+          <span class="btn-text">Confirm booking →</span>
+        </button>
+        <p class="tz-note">A Google Calendar invite will be sent to your email address immediately.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation -->
+  <div class="confirmation" id="confirmation">
+    <div class="conf-circle"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h2>You're all booked!</h2>
+    <p style="color:var(--muted);margin-bottom:0">Your session is confirmed.</p>
+    <div class="conf-card" id="conf-card"></div>
+    <p class="conf-email-note" id="conf-email-note"></p>
+    <button class="restart-btn" onclick="restart()">Book another session</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <a href="#">Upskills Academy</a> · Aly Owens · All sessions Mon–Fri, 9 AM–5 PM Pacific Time</p>
+</footer>
+
+<script>
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-22cCr3ZOL0hOSS1ZA3eGL6aCaRCHROzavR0UQXAPmtC25SEc41weHtoJbaMlb_6WLw/exec';
+
+const S = {
+  sessionType: null, duration: null, sessionLabel: null,
+  calYear: null, calMonth: null,
+  availableDates: new Set(), calLoading: false,
+  selectedDate: null, availableSlots: [], slotsLoading: false,
+  selectedSlot: null, selectedSlotIdx: null,
+};
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const SESSION_LABELS = { discovery: 'Discovery Call', coaching: '1:1 Coaching Session' };
+
+(function init() {
+  const now = new Date();
+  S.calYear = now.getFullYear();
+  S.calMonth = now.getMonth() + 1;
+})();
+
+function selectSession(type, duration) {
+  S.sessionType = type; S.duration = duration; S.sessionLabel = SESSION_LABELS[type];
+  S.selectedDate = null; S.selectedSlot = null; S.selectedSlotIdx = null;
+  document.getElementById('card-discovery').classList.toggle('selected', type === 'discovery');
+  document.getElementById('card-coaching').classList.toggle('selected', type === 'coaching');
+  show('step-datetime'); renderCalendar(); loadAvailableDates();
+  document.getElementById('step-datetime').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function loadAvailableDates() {
+  S.calLoading = true; S.availableDates = new Set(); renderCalendarCells();
+  const errEl = document.getElementById('cal-error');
+  if (errEl) errEl.remove();
+  try {
+    const data = await fetchJSON(`${APPS_SCRIPT_URL}?action=month&year=${S.calYear}&month=${S.calMonth}&duration=${S.duration}`);
+    if (data.error) throw new Error(data.error);
+    S.availableDates = new Set(data.dates || []);
+  } catch(e) {
+    console.error(e);
+    const container = document.getElementById('cal-cells');
+    container.insertAdjacentHTML('afterend', `<p id="cal-error" style="color:#dc2626;font-size:.85rem;margin-top:.5rem">⚠ Could not load availability: ${e.message}. Make sure the Apps Script is deployed with "Anyone" access.</p>`);
+  }
+  S.calLoading = false; renderCalendarCells();
+}
+
+function renderCalendar() {
+  document.getElementById('cal-month-label').textContent = `${MONTHS[S.calMonth-1]} ${S.calYear}`;
+  const now = new Date();
+  document.getElementById('cal-prev').disabled = (S.calYear === now.getFullYear() && S.calMonth === now.getMonth()+1);
+  renderCalendarCells();
+}
+
+function renderCalendarCells() {
+  const container = document.getElementById('cal-cells');
+  if (S.calLoading) { container.innerHTML = `<div class="cal-loading" style="grid-column:span 7"><div class="spinner"></div></div>`; return; }
+  const firstDow = new Date(S.calYear, S.calMonth-1, 1).getDay();
+  const days = new Date(S.calYear, S.calMonth, 0).getDate();
+  const now = new Date();
+  let html = '';
+  for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
+  for (let d = 1; d <= days; d++) {
+    const ds = `${S.calYear}-${pad(S.calMonth)}-${pad(d)}`;
+    const sel = ds === S.selectedDate;
+    if (S.availableDates.has(ds)) {
+      html += `<div class="cal-cell${sel?' selected-date':' available'}" onclick="selectDate('${ds}')">${d}</div>`;
+    } else {
+      const dt = new Date(S.calYear, S.calMonth-1, d);
+      html += `<div class="cal-cell${dt<now?' past':' unavailable'}">${d}</div>`;
+    }
+  }
+  if (S.availableDates.size === 0 && !S.calLoading) html += `<div class="cal-empty-msg" style="grid-column:span 7">No availability this month — try next month</div>`;
+  container.innerHTML = html;
+}
+
+async function selectDate(ds) {
+  S.selectedDate = ds; S.selectedSlot = null; S.selectedSlotIdx = null; S.availableSlots = [];
+  renderCalendarCells(); hide('step-form');
+  const [y,m,d] = ds.split('-');
+  document.getElementById('slots-date-label').textContent = new Date(+y,+m-1,+d).toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric'});
+  S.slotsLoading = true; renderSlots();
+  try {
+    const data = await fetchJSON(`${APPS_SCRIPT_URL}?action=slots&date=${ds}&duration=${S.duration}`);
+    S.availableSlots = data.slots || [];
+  } catch(e) { S.availableSlots = []; }
+  S.slotsLoading = false; renderSlots();
+}
+
+function renderSlots() {
+  const c = document.getElementById('slots-content');
+  if (S.slotsLoading) { c.innerHTML = `<div class="cal-loading"><div class="spinner"></div></div>`; return; }
+  if (!S.selectedDate) { c.innerHTML = `<div class="slots-prompt">← Pick an available date<br/>to see open time slots</div>`; return; }
+  if (!S.availableSlots.length) { c.innerHTML = `<div class="slots-empty">No open slots on this date.<br/>Try another day.</div>`; return; }
+  c.innerHTML = `<div class="slots-grid fade-in">${S.availableSlots.map((s,i)=>`<button class="slot-btn${S.selectedSlotIdx===i?' selected-slot':''}" onclick="selectSlot(${i})">${s.start}</button>`).join('')}</div>`;
+}
+
+function selectSlot(i) {
+  S.selectedSlot = S.availableSlots[i]; S.selectedSlotIdx = i;
+  renderSlots(); showForm();
+}
+
+function showForm() {
+  const [y,m,d] = S.selectedDate.split('-');
+  const ds = new Date(+y,+m-1,+d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('summary-session').textContent = S.sessionLabel;
+  document.getElementById('summary-datetime').textContent = `${ds} · ${S.selectedSlot.start} – ${S.selectedSlot.end} PT`;
+  show('step-form');
+  document.getElementById('step-form').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+async function submitBooking() {
+  const name = document.getElementById('field-name').value.trim();
+  const email = document.getElementById('field-email').value.trim();
+  const notes = document.getElementById('field-notes').value.trim();
+  let ok = true;
+  if (!name) { showErr('err-name',true); ok=false; } else showErr('err-name',false);
+  if (!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('err-email',true); ok=false; } else showErr('err-email',false);
+  if (!ok) return;
+  showErr('err-submit',false);
+  const btn = document.getElementById('submit-btn');
+  btn.classList.add('loading'); btn.disabled = true;
+  try {
+    const payload = { name, email, notes, sessionType: S.sessionType, startISO: S.selectedSlot.startISO };
+    const data = await fetchJSON(`${APPS_SCRIPT_URL}?action=book&data=${encodeURIComponent(JSON.stringify(payload))}`);
+    if (data.success) { showConfirmation(name, email); }
+    else throw new Error(data.error||'Booking failed. Please try again.');
+  } catch(e) {
+    const el = document.getElementById('err-submit');
+    el.textContent = e.message; el.classList.add('show');
+    btn.classList.remove('loading'); btn.disabled = false;
+  }
+}
+
+function showConfirmation(name, email) {
+  const [y,m,d] = S.selectedDate.split('-');
+  const ds = new Date(+y,+m-1,+d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  document.getElementById('conf-card').innerHTML = `
+    <div class="conf-row"><span class="conf-row-icon">📋</span><div><strong>Session</strong><span>${S.sessionLabel}</span></div></div>
+    <div class="conf-row"><span class="conf-row-icon">📅</span><div><strong>Date</strong><span>${ds}</span></div></div>
+    <div class="conf-row"><span class="conf-row-icon">⏰</span><div><strong>Time</strong><span>${S.selectedSlot.start} – ${S.selectedSlot.end} Pacific Time</span></div></div>
+    <div class="conf-row"><span class="conf-row-icon">👤</span><div><strong>Name</strong><span>${escHtml(name)}</span></div></div>`;
+  document.getElementById('conf-email-note').innerHTML = `A Google Calendar invite and confirmation email<br/>have been sent to <strong>${escHtml(email)}</strong>.`;
+  hide('booking-main'); document.getElementById('confirmation').classList.add('show');
+  document.getElementById('book').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function restart() {
+  S.sessionType=S.selectedDate=S.selectedSlot=null; S.selectedSlotIdx=null;
+  S.availableDates=new Set(); S.availableSlots=[];
+  ['card-discovery','card-coaching'].forEach(id=>document.getElementById(id).classList.remove('selected'));
+  ['field-name','field-email','field-notes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('submit-btn').classList.remove('loading');
+  document.getElementById('submit-btn').disabled=false;
+  hide('step-datetime'); hide('step-form');
+  document.getElementById('confirmation').classList.remove('show');
+  show('booking-main');
+  document.getElementById('book').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function prevMonth() {
+  if(--S.calMonth<1){S.calMonth=12;S.calYear--;}
+  S.selectedDate=S.selectedSlot=null;S.selectedSlotIdx=null;S.availableSlots=[];
+  renderCalendar();renderSlots();hide('step-form');loadAvailableDates();
+}
+function nextMonth() {
+  if(++S.calMonth>12){S.calMonth=1;S.calYear++;}
+  S.selectedDate=S.selectedSlot=null;S.selectedSlotIdx=null;S.availableSlots=[];
+  renderCalendar();renderSlots();hide('step-form');loadAvailableDates();
+}
+
+function fetchJSON(url) {
+  return new Promise((resolve,reject)=>{
+    const id='cb_'+Date.now()+'_'+Math.random().toString(36).slice(2);
+    const s=document.createElement('script');
+    const cleanup=()=>{delete window[id];s.parentNode&&s.parentNode.removeChild(s);};
+    const t=setTimeout(()=>{cleanup();reject(new Error('Request timed out'));},15000);
+    window[id]=(d)=>{clearTimeout(t);cleanup();resolve(d);};
+    s.onerror=()=>{clearTimeout(t);cleanup();reject(new Error('Failed to reach server'));};
+    s.src=url+(url.includes('?')?'&':'?')+'callback='+id;
+    document.head.appendChild(s);
+  });
+}
+function show(id){document.getElementById(id).classList.remove('hidden');}
+function hide(id){document.getElementById(id).classList.add('hidden');}
+function pad(n){return String(n).padStart(2,'0');}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function showErr(id,v){document.getElementById(id).classList.toggle('show',v);}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Upskills Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --purple: #7C3AED; --purple-dark: #5B21B6; --purple-light: #EDE9FE;
+      --orange: #F97316; --orange-dark: #EA580C; --orange-light: #FFF7ED;
+      --dark: #0F0A1E; --mid: #1E1347;
+      --text: #1F2937; --muted: #6B7280; --border: #E5E7EB;
+      --white: #fff; --radius: 16px;
+    }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F9FAFB; color: var(--text); min-height: 100vh; }
+
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; height: 64px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem; color: var(--purple-dark); text-decoration: none; }
+    .nav-badge { background: linear-gradient(135deg, var(--purple) 0%, var(--orange) 100%); color: #fff; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 20px; text-transform: uppercase; }
+    .nav-back { font-size: 0.875rem; color: var(--muted); text-decoration: none; }
+    .nav-back:hover { color: var(--purple); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--mid) 60%, #2D1B69 100%);
+      color: #fff; padding: 3rem 1.5rem 2.5rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; top: -80px; right: -80px; width: 360px; height: 360px; background: radial-gradient(circle, rgba(249,115,22,.22) 0%, transparent 70%); border-radius: 50%; }
+    .hero-inner { position: relative; z-index: 1; max-width: 600px; margin: 0 auto; }
+    .hero h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero h1 span { background: linear-gradient(90deg, #A78BFA, var(--orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { color: #C4B5FD; font-size: 0.95rem; }
+
+    .main { max-width: 640px; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+    .step-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.75rem; display: flex; align-items: center; gap: 8px; }
+    .step-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem; }
+    @media (max-width: 560px) { .type-grid { grid-template-columns: 1fr; } }
+    .type-card {
+      background: var(--white); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 1.4rem; cursor: pointer; text-align: left; font-family: inherit; transition: border-color .15s, transform .15s;
+    }
+    .type-card:hover { transform: translateY(-2px); }
+    .type-card.selected-webinar { border-color: var(--purple); background: var(--purple-light); }
+    .type-card.selected-training { border-color: var(--orange); background: var(--orange-light); }
+    .type-emoji { font-size: 1.6rem; }
+    .type-title { font-weight: 800; font-size: 1rem; margin: 0.5rem 0 0.25rem; }
+    .type-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+    .type-price { display: inline-block; margin-top: 0.6rem; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+    .price-free { background: var(--purple-light); color: var(--purple-dark); }
+    .price-paid { background: var(--orange-light); color: var(--orange-dark); }
+
+    form { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input {
+      width: 100%; font: inherit; padding: 0.75rem 0.9rem; border: 1.5px solid var(--border);
+      border-radius: 10px; margin-bottom: 1rem; outline: none; transition: border-color .15s;
+    }
+    input:focus { border-color: var(--purple); }
+    .submit-btn {
+      width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 700; font-size: 1rem;
+      color: #fff; background: linear-gradient(135deg, var(--purple), var(--orange));
+      padding: 0.95rem; border-radius: 12px; transition: opacity .15s;
+    }
+    .submit-btn:disabled { opacity: .55; cursor: wait; }
+    .form-error { color: #B91C1C; font-size: 0.85rem; margin-top: 0.75rem; display: none; }
+
+    .success { display: none; background: var(--white); border: 2px solid var(--purple); border-radius: var(--radius); padding: 2.2rem 1.6rem; text-align: center; }
+    .success h2 { font-size: 1.3rem; font-weight: 900; margin: 0.75rem 0 0.5rem; }
+    .success p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+    .success .big { font-size: 2.4rem; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="/">Upskills Academy <span class="nav-badge">Register</span></a>
+    <a class="nav-back" href="/">← Back to site</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Stop doing work a <span>robot</span> should do</h1>
+      <p>Save your seat — pick your path below and you're in.</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div id="flow">
+      <p class="step-label">Step 1 — Choose your path</p>
+      <div class="type-grid">
+        <button type="button" class="type-card" data-type="webinar" id="card-webinar">
+          <span class="type-emoji">🎓</span>
+          <p class="type-title">Free Webinar</p>
+          <p class="type-desc">"Automate Your Business in 60 Minutes" — live session, bring your most annoying task.</p>
+          <span class="type-price price-free">FREE</span>
+        </button>
+        <button type="button" class="type-card" data-type="training" id="card-training">
+          <span class="type-emoji">🚀</span>
+          <p class="type-title">Training Program</p>
+          <p class="type-desc">Hands-on cohort: ship real automations for your own business with 1:1 support.</p>
+          <span class="type-price price-paid">$497</span>
+        </button>
+      </div>
+
+      <p class="step-label">Step 2 — Your details</p>
+      <form id="reg-form">
+        <label for="name">Full name</label>
+        <input id="name" type="text" autocomplete="name" required placeholder="Jane Doe" />
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required placeholder="jane@company.com" />
+        <button class="submit-btn" id="submit" type="submit">Save my seat →</button>
+        <p class="form-error" id="form-error"></p>
+      </form>
+    </div>
+
+    <div class="success" id="success">
+      <span class="big" id="success-emoji">🎉</span>
+      <h2 id="success-title">You're in!</h2>
+      <p id="success-body">Check your inbox — your confirmation with calendar link and next steps is on its way.</p>
+    </div>
+  </main>
+
+  <script>
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-22cCr3ZOL0hOSS1ZA3eGL6aCaRCHROzavR0UQXAPmtC25SEc41weHtoJbaMlb_6WLw/exec';
+
+    let selectedType = 'webinar';
+    const cards = document.querySelectorAll('.type-card');
+    function selectType(type) {
+      selectedType = type;
+      cards.forEach((c) => c.classList.remove('selected-webinar', 'selected-training'));
+      document.getElementById('card-' + type).classList.add('selected-' + type);
+    }
+    cards.forEach((c) => c.addEventListener('click', () => selectType(c.dataset.type)));
+
+    // Deep links from the email campaign: /register/?type=training&email=...
+    const params = new URLSearchParams(location.search);
+    selectType(params.get('type') === 'training' ? 'training' : 'webinar');
+    if (params.get('email')) document.getElementById('email').value = params.get('email');
+
+    // JSONP (same pattern as the scheduler — avoids CORS on Apps Script)
+    function jsonp(url) {
+      return new Promise((resolve, reject) => {
+        const cb = 'cb_' + Math.random().toString(36).slice(2);
+        window[cb] = (data) => { delete window[cb]; script.remove(); resolve(data); };
+        const script = document.createElement('script');
+        script.onerror = () => { delete window[cb]; script.remove(); reject(new Error('network error')); };
+        script.src = url + '&callback=' + cb;
+        document.head.appendChild(script);
+      });
+    }
+
+    document.getElementById('reg-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('submit');
+      const err = document.getElementById('form-error');
+      err.style.display = 'none';
+      btn.disabled = true; btn.textContent = 'Saving your seat…';
+
+      const payload = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        type: selectedType,
+        source: params.get('utm_source') ? 'email campaign' : 'direct',
+      };
+
+      try {
+        const res = await jsonp(APPS_SCRIPT_URL + '?action=register&data=' + encodeURIComponent(JSON.stringify(payload)));
+        if (res.error) throw new Error(res.error);
+        document.getElementById('flow').style.display = 'none';
+        const s = document.getElementById('success');
+        if (selectedType === 'training') {
+          document.getElementById('success-emoji').textContent = '🚀';
+          document.getElementById('success-title').textContent = 'Application received!';
+          document.getElementById('success-body').textContent =
+            'Check your inbox — your email has the payment link and a link to book your 1:1 kickoff call.';
+        }
+        s.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (ex) {
+        err.textContent = 'Something went wrong: ' + ex.message + ' — please try again.';
+        err.style.display = 'block';
+        btn.disabled = false; btn.textContent = 'Save my seat →';
+      }
+    });
+  </script>
+</body>
+</html>
