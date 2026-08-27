@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 1: What Is a Digital Twin, Really? | Build Your Digital Twin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="course.css" />
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="index.html">Digital Twin Course <span class="nav-badge">Lesson 1 of 7</span></a>
+    <a class="nav-back" href="index.html">← Course home</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="lesson-tag">Lesson 1 · 10 minutes</div>
+      <h1>What Is a Digital Twin, <span>Really?</span></h1>
+      <p>Before we build anything, let's get crystal clear on what we're building — and just as important, what we're not.</p>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="objectives">
+      <h2>By the end of this lesson you'll be able to</h2>
+      <ul>
+        <li>Explain what a digital twin is in one sentence, to anyone</li>
+        <li>Tell the difference between a blank chatbot and a twin</li>
+        <li>Name what a twin can do well — and what it can't</li>
+        <li>Pick the first job <em>your</em> twin will do (your homework!)</li>
+      </ul>
+    </div>
+
+    <h2><span class="section-num">1</span>Start with the new employee</h2>
+    <p>Here's the mental model I want you to carry through this whole course.</p>
+    <p>Imagine you hired a brilliant new assistant. Genuinely brilliant — top of their class, reads fast, writes beautifully, never gets tired. But it's their <strong>first day</strong>. They don't know your clients, your family, your tone, your pet peeves, or that you never schedule anything before 10am.</p>
+    <p>What would you do? You'd <strong>onboard them</strong>. You'd explain how you like things done, hand them the important documents, introduce them to your calendar, and check their work closely for the first couple of weeks.</p>
+    <p>That is <em>exactly</em> what this course is. AI tools like Claude or ChatGPT are the brilliant new hire. A <strong>digital twin is what you get after you onboard one properly</strong> — an assistant that has absorbed how you think, how you write, and what you care about.</p>
+
+    <div class="box box-note">
+      <div class="box-title">📖 The one-sentence definition</div>
+      <p>A digital twin is an AI assistant that has been <strong>deliberately loaded with your voice, preferences, knowledge, and rules</strong>, so it can think and draft on your behalf — with you approving anything that matters.</p>
+    </div>
+
+    <h2><span class="section-num">2</span>Blank chatbot vs. digital twin</h2>
+    <p>You may have used ChatGPT or Claude before and thought the results were… fine. Generic. That's not a flaw in the tool — it's the first-day-on-the-job problem. Look at the difference context makes. Same question, same AI:</p>
+
+    <div class="shot">
+      <div class="shot-bar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="url">claude.ai — a blank chat, no setup</span>
+      </div>
+      <div class="shot-body">
+        <div class="chat">
+          <div class="msg msg-user"><div class="msg-name">You</div>Write a reply to a client asking if we can move Friday's deadline.</div>
+          <div class="msg msg-ai"><div class="msg-name">Blank AI</div>Dear Valued Client, Thank you for reaching out regarding the deadline. We understand that circumstances can change, and we are happy to discuss possible adjustments to the timeline…</div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-caption">The blank chatbot: polite, correct, and sounds like nobody in particular. You'd rewrite most of it.</p>
+
+    <div class="shot">
+      <div class="shot-bar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="url">claude.ai — your digital twin, after this course</span>
+      </div>
+      <div class="shot-body">
+        <div class="chat">
+          <div class="msg msg-user"><div class="msg-name">You</div>Write a reply to a client asking if we can move Friday's deadline.</div>
+          <div class="msg msg-ai"><div class="msg-name">Your twin</div>Hi Marta — totally doable. We can shift delivery to Tuesday without touching the launch date, since print isn't booked until the 28th. One heads-up: that compresses your review window to one day, so I'd love your comments by Monday noon. Work for you? — Aly<br><br><em>Note: per your rules, I haven't sent this — it's a draft for your approval. I also didn't offer a discount, since deadline moves at the client's request don't qualify.</em></div>
+        </div>
+      </div>
+    </div>
+    <p class="shot-caption">The twin: knows the client's name, your project's real constraints, your sign-off style — <strong>and your rule that it drafts, never sends.</strong></p>
+
+    <p>Everything that changed between those two screenshots is stuff <strong>you will build in Lessons 3–6</strong>. No magic, no code. Just good onboarding.</p>
+
+    <h2><span class="section-num">3</span>Personal twin, business twin — same recipe</h2>
+    <p>Throughout the course we'll follow both paths. Here's the flavor of each:</p>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-emoji">🏠</div>
+        <h4>Personal twin examples</h4>
+        <ul>
+          <li>Weekly meal plan that already knows the kids hate mushrooms and Tuesdays are chaos</li>
+          <li>Travel itineraries in your style (museums yes, 6am hikes absolutely not)</li>
+          <li>Drafts the awkward messages — landlord, school, insurance — in your calm voice</li>
+          <li>Gift tracker that remembers what you gave everyone last year</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-emoji">💼</div>
+        <h4>Business twin examples</h4>
+        <ul>
+          <li>First drafts of client replies that sound like you on a good day</li>
+          <li>Turns messy meeting notes into your standard follow-up format</li>
+          <li>Answers your team's "how do we usually…?" questions from your playbook</li>
+          <li>Preps a one-page brief before every sales call</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="box box-story">
+      <div class="box-title">💡 Real story</div>
+      <p>A boutique agency owner I worked with built her twin over one weekend. Its only job at first: draft replies to the ~15 routine client emails she got daily. She still read and sent every one — but editing a good draft takes 30 seconds; writing from scratch took 4 minutes. That's nearly an hour a day back, from the <em>simplest possible</em> version of a twin.</p>
+    </div>
+
+    <h2><span class="section-num">4</span>What a twin can and can't do</h2>
+    <p>Setting honest expectations now saves frustration later. Here's the truth, no hype:</p>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>A twin is great at</th><th>A twin is bad at (don't ask it to)</th></tr></thead>
+        <tbody>
+          <tr><td>First drafts of anything written in your voice</td><td>Sending things unsupervised — you always approve</td></tr>
+          <tr><td>Remembering every preference and rule you've taught it</td><td>Knowing things you never told it (it can't read your mind)</td></tr>
+          <tr><td>Turning messy input into your standard formats</td><td>Being right 100% of the time — it will confidently make occasional mistakes, which is why you review</td></tr>
+          <tr><td>Answering "what would I usually do here?"</td><td>High-stakes judgment calls: legal, medical, financial decisions, firing, ending relationships</td></tr>
+          <tr><td>Doing the boring 80% so you can focus on the meaningful 20%</td><td>Replacing you. It's a twin, not a successor 😉</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="box box-warn">
+      <div class="box-title">⚠️ The golden rule (memorize this one)</div>
+      <p><strong>The twin drafts. You decide.</strong> Everything in this course is built on that rule. Your twin prepares work for your approval — it never acts on the outside world without you. We'll bake this into its instructions in Lesson 4.</p>
+    </div>
+
+    <h2><span class="section-num">5</span>The recipe we'll follow</h2>
+    <p>Every digital twin — from a weekend project to the ones running real businesses — is made of the same four ingredients. This is your map for the rest of the course:</p>
+    <ol>
+      <li><strong>A brain (instructions)</strong> — a written description of who the twin is, how it talks, and its rules. <em>Lessons 3–4.</em></li>
+      <li><strong>Knowledge</strong> — the documents it should know by heart: your bio, your price list, your family logistics doc. <em>Lesson 5.</em></li>
+      <li><strong>Memory</strong> — how it keeps learning about you over time without you repeating yourself. <em>Lesson 5.</em></li>
+      <li><strong>Hands (connections)</strong> — optional access to your calendar, email, and files, with guardrails. <em>Lesson 6.</em></li>
+    </ol>
+    <p>Notice what's <em>not</em> on the list: code. There isn't any.</p>
+
+    <div class="box box-try">
+      <div class="box-title">✏️ Homework (5 minutes — don't skip it!)</div>
+      <p>Open a blank note and answer these three questions. You'll use the answers in every remaining lesson:</p>
+      <ul>
+        <li><strong>1.</strong> What task do you do repeatedly that mostly involves <em>writing or organizing</em>? (Emails, plans, reports, lists…)</li>
+        <li><strong>2.</strong> If you had a perfect assistant, what's the <em>first</em> thing you'd hand them?</li>
+        <li><strong>3.</strong> Is your twin's first job personal, business, or both?</li>
+      </ul>
+      <p>Rule of thumb: pick something <strong>frequent and low-stakes</strong>. "Draft my routine replies" is a perfect first job. "Do my taxes" is not.</p>
+    </div>
+
+    <div class="recap">
+      <h2>🎓 Lesson 1 recap</h2>
+      <ul>
+        <li>A digital twin = a brilliant AI assistant <strong>after proper onboarding</strong>: your voice, preferences, knowledge, and rules.</li>
+        <li>Blank chatbots sound generic because they know nothing about you. That's fixable — and fixing it is this course.</li>
+        <li>Same recipe for personal and business twins: <strong>brain, knowledge, memory, hands.</strong></li>
+        <li>The golden rule: <strong>the twin drafts, you decide.</strong></li>
+        <li>Your homework: choose your twin's first job — frequent and low-stakes.</li>
+      </ul>
+    </div>
+
+    <h3>Check yourself</h3>
+    <details class="quiz">
+      <summary>Q: Your friend says "I tried ChatGPT, it writes generic junk." What's the real problem?</summary>
+      <div class="quiz-a">It's a first-day employee with zero onboarding. It doesn't know your friend's voice, context, or standards yet. Generic in, generic out — the fix is the onboarding we're about to do, not a smarter AI.</div>
+    </details>
+    <details class="quiz">
+      <summary>Q: Should your twin send emails automatically once it's good enough?</summary>
+      <div class="quiz-a">No — and not because the drafts aren't good. The golden rule (twin drafts, you decide) is what makes the whole system trustworthy. The 30 seconds you spend approving is the safety system. Some advanced business setups automate truly trivial messages, but that's a deliberate choice made much later, never a default.</div>
+    </details>
+
+    <div class="lesson-nav">
+      <a href="index.html"><div class="dir">← Back</div><div class="ttl">Course home</div></a>
+      <a href="lesson-2.html" class="next"><div class="dir">Next lesson →</div><div class="ttl">Pick Your Path: Tools &amp; Options</div></a>
+    </div>
+  </main>
+
+  <footer class="site">
+    Part of <a href="/">Upskills Academy</a> · Build Your Own Digital Twin — free course
+  </footer>
+</body>
+</html>
